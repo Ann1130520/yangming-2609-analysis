@@ -176,23 +176,23 @@
             </div>
 
             <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-800">
-              <h3 class="font-bold text-amber-300 mb-2">陽明 (2609) 財務體檢總評儀表板</h3>
+              <h3 class="font-bold text-amber-300 mb-2">陽明 (2609) 財務體檢總評儀表板（隨風險屬性動態調整）</h3>
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
                 <div class="p-2 rounded-lg bg-slate-900 border border-slate-800">
                   <span class="text-[10px] text-slate-400 block">① 獲利體質</span>
-                  <strong class="text-amber-300">穩定（需防回檔）</strong>
+                  <strong id="dash-p1" class="text-amber-300">不穩定</strong>
                 </div>
                 <div class="p-2 rounded-lg bg-slate-900 border border-slate-800">
                   <span class="text-[10px] text-slate-400 block">② 現金流檢查</span>
-                  <strong class="text-emerald-400">健康（淨現金）</strong>
+                  <strong id="dash-p2" class="text-emerald-400">安全</strong>
                 </div>
                 <div class="p-2 rounded-lg bg-slate-900 border border-slate-800">
                   <span class="text-[10px] text-slate-400 block">③ 負債檢查</span>
-                  <strong class="text-emerald-400">安全（低槓桿）</strong>
+                  <strong id="dash-p3" class="text-emerald-400">安全</strong>
                 </div>
                 <div class="p-2 rounded-lg bg-slate-900 border border-slate-800">
                   <span class="text-[10px] text-slate-400 block">⑦ 估值與進場區</span>
-                  <strong class="text-cyan-300">偏便宜 / 合理</strong>
+                  <strong id="dash-p7" class="text-cyan-300">偏便宜</strong>
                 </div>
               </div>
             </div>
@@ -208,7 +208,7 @@
         <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-3">
           <div class="flex items-center justify-between">
             <h3 class="text-sm font-black text-white">獲利體質檢查</h3>
-            <span class="px-2.5 py-0.5 rounded-full font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">結論：穩定（留意景氣波動）</span>
+            <span id="badge-p1" class="px-2.5 py-0.5 rounded-full font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">結論：不穩定</span>
           </div>
           <p class="text-slate-300 leading-relaxed">
             • <b>近三年營業利益</b>：2023 年受運價谷底影響本業微幅虧損（靠業外利息撐住）；2024–2025 年受惠紅海繞道，本業營業利益連續轉正且大幅跳升。<br>
@@ -221,7 +221,7 @@
         <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-3">
           <div class="flex items-center justify-between">
             <h3 class="text-sm font-black text-white">現金流健康檢查</h3>
-            <span class="px-2.5 py-0.5 rounded-full font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">結論：健康</span>
+            <span id="badge-p2" class="px-2.5 py-0.5 rounded-full font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">結論：安全</span>
           </div>
           <p class="text-slate-300 leading-relaxed">
             • <b>營業現金流</b>：近兩年穩定為正，完全靠本業營運流入，非靠融資或發債補血。<br>
@@ -247,8 +247,8 @@
       <!-- ④ 六指標檢核表 -->
       <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-4">
         <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-          <h3 class="text-sm font-black text-white">六指標體質總檢核表（原始數字與標註）</h3>
-          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">綜合評級：健康</span>
+          <h3 class="text-sm font-black text-white">六指標體質總檢核表（依目前風險屬性動態判定）</h3>
+          <span id="badge-p4" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">綜合評級：警戒 (6過4)</span>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-left text-xs border-collapse">
@@ -317,7 +317,7 @@
         <div class="lg:col-span-5 bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-3">
           <div class="flex items-center justify-between">
             <h3 class="text-sm font-black text-white">商業模式與護城河</h3>
-            <span class="px-2.5 py-0.5 rounded-full font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">護城河：普通</span>
+            <span id="badge-p5" class="px-2.5 py-0.5 rounded-full font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">護城河：弱</span>
           </div>
           <p class="text-slate-300 leading-relaxed">
             • <b>靠什麼賺錢</b>：標準化貨櫃跨洋運輸服務，獲利取決於「全球運力供需」與「燃油成本控制」。<br>
@@ -407,7 +407,7 @@
       <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-4 text-xs">
         <div class="flex items-center justify-between border-b border-slate-800 pb-3">
           <h3 class="text-sm font-black text-white">估值與進場區（本益比歷史區間 ＋ 簡化 FCF 估值）</h3>
-          <span class="px-2.5 py-0.5 rounded-full font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">結論：偏便宜 ～ 合理區間</span>
+          <span id="badge-p7" class="px-2.5 py-0.5 rounded-full font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">結論：偏便宜</span>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -458,6 +458,39 @@
             <span class="text-rose-400 block text-[10px] font-bold">最大單一雷點</span>
             <strong class="text-sm text-rose-300 block mt-1">紅海和平全面復航</strong>
             <span class="text-[10px] text-slate-400">若蘇伊士運河恢復通行，全球 10% 運力瞬間釋放，運價將面臨急跌壓力</span>
+          </div>
+        </div>
+      </div>
+      <!-- 互動式情境模擬器（融入 2026Q3 真實基準模型） -->
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-4 text-xs">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
+          <div>
+            <h3 class="text-sm font-black text-white flex items-center gap-2">
+              <i class="fa-solid fa-sliders text-blue-400"></i> 互動情境模擬器：運價、貨量、油價對陽明 EPS 的影響
+            </h3>
+            <p class="text-[11px] text-slate-400 mt-0.5">以 2026Q3 財報為基準（營收 641.47 億、成本 403.15 億），基準單季 EPS 約 5.3 元</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" class="sim-preset px-2.5 py-1 rounded-lg bg-blue-600 text-white font-bold" data-r="0" data-v="0" data-o="0">持續繞道(基準)</button>
+            <button type="button" class="sim-preset px-2.5 py-1 rounded-lg border border-slate-700 text-slate-300 font-bold" data-r="20" data-v="0" data-o="30">中東升級</button>
+            <button type="button" class="sim-preset px-2.5 py-1 rounded-lg border border-slate-700 text-slate-300 font-bold" data-r="-25" data-v="0" data-o="-5">蘇伊士復航</button>
+            <button type="button" class="sim-preset px-2.5 py-1 rounded-lg border border-slate-700 text-slate-300 font-bold" data-r="-55" data-v="-5" data-o="0">景氣崩跌(類2023)</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-5 space-y-3 bg-slate-950/80 p-4 rounded-xl border border-slate-800">
+            <label class="block"><span class="flex justify-between"><span>運價變動</span><b id="o_rate" class="font-mono text-cyan-400">0%</b></span><input type="range" id="sim-rate" min="-60" max="40" step="5" value="0" class="w-full accent-blue-500"></label>
+            <label class="block"><span class="flex justify-between"><span>貨量變動</span><b id="o_vol" class="font-mono text-cyan-400">0%</b></span><input type="range" id="sim-vol" min="-20" max="20" step="5" value="0" class="w-full accent-blue-500"></label>
+            <label class="block"><span class="flex justify-between"><span>油價變動</span><b id="o_oil" class="font-mono text-cyan-400">0%</b></span><input type="range" id="sim-oil" min="-30" max="50" step="5" value="0" class="w-full accent-blue-500"></label>
+            <label class="block"><span class="flex justify-between"><span>假設股價淨值比</span><b id="o_pbx" class="font-mono text-amber-300">0.60 倍</b></span><input type="range" id="sim-pbx" min="0.4" max="1.2" step="0.05" value="0.6" class="w-full accent-amber-500"></label>
+          </div>
+          <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div class="bg-slate-950/80 p-3 rounded-xl border border-slate-800"><span class="text-[10px] text-slate-400 block">單季 EPS</span><strong id="r_q" class="text-lg font-black font-mono text-emerald-400">5.32 元</strong></div>
+            <div class="bg-slate-950/80 p-3 rounded-xl border border-slate-800"><span class="text-[10px] text-slate-400 block">年化 EPS</span><strong id="r_y" class="text-lg font-black font-mono text-blue-400">21.3 元</strong></div>
+            <div class="bg-slate-950/80 p-3 rounded-xl border border-slate-800"><span class="text-[10px] text-slate-400 block">單季營業利益</span><strong id="r_oi" class="text-lg font-black font-mono text-cyan-300">211.1 億</strong></div>
+            <div class="bg-slate-950/80 p-3 rounded-xl border border-slate-800"><span class="text-[10px] text-slate-400 block">年化 ROE</span><strong id="r_roe" class="text-lg font-black font-mono text-purple-400">21.5%</strong></div>
+            <div class="bg-slate-950/80 p-3 rounded-xl border border-slate-800"><span class="text-[10px] text-slate-400 block">假設淨值比股價</span><strong id="r_px" class="text-lg font-black font-mono text-amber-300">59.4 元</strong></div>
+            <div class="bg-slate-950/80 p-3 rounded-xl border border-slate-800"><span class="text-[10px] text-slate-400 block">對應本益比</span><strong id="r_pe" class="text-lg font-black font-mono text-white">2.8 倍</strong></div>
           </div>
         </div>
       </div>
@@ -531,6 +564,14 @@
             <p class="text-slate-300">• <b>狀態判定</b>：<span class="text-amber-300 font-bold">本週無動作（觀望等待）</span> — 尚未站回月線且外資籌碼未翻多，保留現金等待第一道門訊號。</p>
           </div>
         </div>
+      </div>
+      <!-- 學術文獻回顧（一鍵複製 APA 引文） -->
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-3 text-xs">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-2">
+          <h3 class="text-sm font-black text-white">📚 學術文獻回顧與研究依據（可一鍵複製 APA 引文）</h3>
+          <span class="text-[11px] text-slate-400">涵蓋 Piotroski、Altman、Damodaran、Koller、Tetlock</span>
+        </div>
+        <div id="lit-grid" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
       </div>
     </section>
   </main>

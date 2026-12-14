@@ -96,8 +96,37 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
+  function updateAllAssessments(type) {
+    const map = {
+      conservative: {
+        p1: '警戒（近3年未連正）', p2: '警戒（FCF曾為負）', p3: '安全（低負債）',
+        p4: '綜合評級：警戒 (6過3)', p5: '護城河：脆弱', p7: '合理（未顯著便宜）'
+      },
+      balanced: {
+        p1: '不穩定（隨運價波動）', p2: '安全（OCF > 淨利）', p3: '安全（負債比 27.2%）',
+        p4: '綜合評級：警戒 (6過4)', p5: '護城河：弱', p7: '偏便宜（近 P25）'
+      },
+      aggressive: {
+        p1: '穩定（Q3創11季高）', p2: '健康（淨現金2260億）', p3: '安全（流動比 472%）',
+        p4: '綜合評級：健康（高現金）', p5: '護城河：普通（聯盟規模）', p7: '偏便宜（波段切入區）'
+      }
+    };
+    const m = map[type] || map.balanced;
+    const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+    setTxt('dash-p1', m.p1.split('（')[0]);
+    setTxt('dash-p2', m.p2.split('（')[0]);
+    setTxt('dash-p3', m.p3.split('（')[0]);
+    setTxt('dash-p7', m.p7.split('（')[0]);
+    setTxt('badge-p1', `結論：${m.p1}`);
+    setTxt('badge-p2', `結論：${m.p2}`);
+    setTxt('badge-p4', m.p4);
+    setTxt('badge-p5', m.p5);
+    setTxt('badge-p7', `結論：${m.p7}`);
+  }
+
   function renderPersona(type) {
     currentPersona = type || currentPersona;
+    updateAllAssessments(currentPersona);
     const p = PERSONA_DATA[currentPersona];
     const container = document.getElementById('persona-content');
     if (!container || !p) return;
@@ -173,4 +202,77 @@ document.addEventListener('DOMContentLoaded', () => {
 
   fetchLiveYangMingQuote();
   setInterval(fetchLiveYangMingQuote, 30000);
+
+  // Interactive 2026Q3 Scenario Simulator
+  const sRate = document.getElementById('sim-rate');
+  const sVol = document.getElementById('sim-vol');
+  const sOil = document.getElementById('sim-oil');
+  const sPbx = document.getElementById('sim-pbx');
+  function calcSim() {
+    if (!sRate || !sVol || !sOil || !sPbx) return;
+    const r = +sRate.value / 100, v = +sVol.value / 100, o = +sOil.value / 100, pb = +sPbx.value;
+    const rev = 641.47 * (1 + r) * (1 + v);
+    const cogs = 403.15 * (0.17 * (1 + o) * (1 + v) + 0.27 * (1 + v) + 0.56);
+    const oi = rev - cogs - 27.25;
+    const pbt = oi + 21.21;
+    const ni = pbt > 0 ? pbt * 0.8 : pbt;
+    const q = ni / 35.06, y = q * 4;
+    const BV = 99.05;
+    document.getElementById('o_rate').textContent = (r >= 0 ? '+' : '') + Math.round(r * 100) + '%';
+    document.getElementById('o_vol').textContent = (v >= 0 ? '+' : '') + Math.round(v * 100) + '%';
+    document.getElementById('o_oil').textContent = (o >= 0 ? '+' : '') + Math.round(o * 100) + '%';
+    document.getElementById('o_pbx').textContent = pb.toFixed(2) + ' 倍';
+    document.getElementById('r_q').textContent = q.toFixed(2) + ' 元';
+    document.getElementById('r_y').textContent = y.toFixed(1) + ' 元';
+    document.getElementById('r_oi').textContent = oi.toFixed(1) + ' 億';
+    document.getElementById('r_roe').textContent = (y / BV * 100).toFixed(1) + '%';
+    document.getElementById('r_px').textContent = (pb * BV).toFixed(1) + ' 元';
+    document.getElementById('r_pe').textContent = y > 0 ? (pb * BV / y).toFixed(1) + ' 倍' : '虧損';
+  }
+  [sRate, sVol, sOil, sPbx].forEach(el => { if (el) el.addEventListener('input', calcSim); });
+  document.querySelectorAll('.sim-preset').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.sim-preset').forEach(b => {
+        b.className = 'sim-preset px-2.5 py-1 rounded-lg border border-slate-700 text-slate-300 font-bold';
+      });
+      btn.className = 'sim-preset px-2.5 py-1 rounded-lg bg-blue-600 text-white font-bold';
+      if (sRate) sRate.value = btn.dataset.r;
+      if (sVol) sVol.value = btn.dataset.v;
+      if (sOil) sOil.value = btn.dataset.o;
+      calcSim();
+    });
+  });
+  calcSim();
+
+  // Academic Literature Grid with Copy APA
+  const LITS = [
+    ['Piotroski (2000)', '用多項財報訊號分辨體質強弱，對低淨值比股票特別有效。', 'Piotroski, J. D. (2000). Value investing: The use of historical financial statement information to separate winners from losers. Journal of Accounting Research, 38(Supplement), 1–41.'],
+    ['Altman (1968)', '負債與流動性比率可有效預警企業財務困境。', 'Altman, E. I. (1968). Financial ratios, discriminant analysis and the prediction of corporate bankruptcy. Journal of Finance, 23(4), 589–609.'],
+    ['Koller et al. (2020)', 'ROIC 高於資本成本才創造價值；合理淨值比＝ROE ÷ 股權成本。', 'Koller, T., Goedhart, M., & Wessels, D. (2020). Valuation: Measuring and managing the value of companies (7th ed.). Wiley.'],
+    ['Damodaran (2012)', '景氣循環股應以多年正常化獲利與淨值比為主，不宜用高峰本益比。', 'Damodaran, A. (2012). Investment valuation: Tools and techniques for determining the value of any asset (3rd ed.). Wiley.'],
+    ['Tetlock (2007)', '媒體悲觀情緒會短暫壓低股價，之後回歸基本面。', 'Tetlock, P. C. (2007). Giving content to investor sentiment: The role of media in the stock market. Journal of Finance, 62(3), 1139–1168.'],
+    ['Barber & Odean (2000)', '交易越頻繁報酬越差，需事先寫好進出場規則再看盤。', 'Barber, B. M., & Odean, T. (2000). Trading is hazardous to your wealth. Journal of Finance, 55(2), 773–806.']
+  ];
+  const litGrid = document.getElementById('lit-grid');
+  if (litGrid) {
+    litGrid.innerHTML = LITS.map(([title, desc, apa], i) => `
+      <div class="bg-slate-950/80 p-3.5 rounded-xl border border-slate-800 flex flex-col justify-between gap-2">
+        <div>
+          <strong class="text-white block">${title}</strong>
+          <p class="text-slate-300 mt-1 leading-relaxed">${desc}</p>
+          <p class="text-[10px] text-slate-500 mt-1.5 font-mono">${apa}</p>
+        </div>
+        <button type="button" data-apa="${i}" class="copy-apa-btn self-start px-2.5 py-1 rounded-lg border border-slate-700 text-slate-300 hover:border-blue-500 text-[11px] font-bold">複製 APA 引文</button>
+      </div>
+    `).join('');
+    litGrid.addEventListener('click', async e => {
+      const btn = e.target.closest('.copy-apa-btn');
+      if (!btn) return;
+      try {
+        await navigator.clipboard.writeText(LITS[+btn.dataset.apa][2]);
+        btn.textContent = '已複製 ✓';
+        setTimeout(() => { btn.textContent = '複製 APA 引文'; }, 1800);
+      } catch (_) {}
+    });
+  }
 });
