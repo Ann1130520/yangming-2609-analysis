@@ -255,6 +255,61 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     renderBasisBoxes(type);
+
+    // Dynamically update Tab 5 (4 Thinkers & Gates/Rules)
+    const thinkersMap = {
+      conservative: [
+        ['批判觀點（致命質疑）', 'text-rose-400', 'border-rose-500/30', '7 倍本益比建立在 Q3 高峰，2027 年新船供給增幅（約 9%）高於需求（6.3%），運價一跌 EPS 可能只剩 1 元多。'],
+        ['創意觀點（過度擔心）', 'text-emerald-400', 'border-emerald-500/30', '淨現金每股約 46 元，不會因負債倒閉；但新造船資本支出仍會消耗部分現金。'],
+        ['溝通觀點（保守型結論）', 'text-cyan-400', 'border-cyan-500/30', '「寧可錯過，絕不套牢」— 現價 57 元安全邊際不足，耐心等 47~50 元極端恐慌價再看。'],
+        ['互動觀點（驗證節點）', 'text-purple-400', 'border-purple-500/30', '必須看到 2027 淡季本業仍能獲利，且 ROIC 站穩 8% 以上才考慮進場。']
+      ],
+      balanced: [
+        ['批判觀點（致命質疑）', 'text-rose-400', 'border-rose-500/30', '7 倍本益比建立在 Q3 高峰，2027 年新船供給增幅（約 9%）高於需求（6.3%），運價一跌 EPS 可能只剩 1 元多。'],
+        ['創意觀點（過度擔心）', 'text-emerald-400', 'border-emerald-500/30', '淨現金每股約 46 元，市場等於只給本業約 11 元估值，且負債比僅 27.2%，不會倒閉。'],
+        ['溝通觀點（穩健型結論）', 'text-cyan-400', 'border-cyan-500/30', '「公司很有錢，但賺多賺少自己決定不了」— 不適合重壓，只適合按 54~56 元區間紀律分批。'],
+        ['互動觀點（驗證節點）', 'text-purple-400', 'border-purple-500/30', '緊盯 2027 年 3–4 月歐美線長約談判結果，以及蘇伊士運河全面復航後的運價走勢。']
+      ],
+      aggressive: [
+        ['批判觀點（致命質疑）', 'text-rose-400', 'border-rose-500/30', '2027 年供給大於需求與蘇伊士復航是最大風險，一旦運價連跌需嚴格執行波段停損。'],
+        ['創意觀點（過度擔心）', 'text-emerald-400', 'border-emerald-500/30', 'P/B 殺到 0.58x 過度悲觀！2026Q3 單季 EPS 5.32 元證明歐洲線現貨反彈爆發力為三雄最強。'],
+        ['溝通觀點（積極型結論）', 'text-cyan-400', 'border-cyan-500/30', '「淨現金 46 元護體、估值修復空間大」— 55~58 元區間切入，上看 63~71 元分批停利。'],
+        ['互動觀點（驗證節點）', 'text-purple-400', 'border-purple-500/30', '觀察農曆年前備貨潮與 SCFI 歐洲線止跌反彈訊號，作為短線波段加減碼依據。']
+      ]
+    };
+    const tg = document.getElementById('thinkers-grid');
+    if (tg && thinkersMap[type]) {
+      tg.innerHTML = thinkersMap[type].map(([title, col, bdr, desc]) => `
+        <div class="bg-slate-950/80 p-4 rounded-xl border ${bdr}"><b class="${col} block mb-1">${title}</b><p class="text-slate-300">${desc}</p></div>
+      `).join('');
+    }
+
+    const gatesMap = {
+      conservative: {
+        inGate: '🚪 進場三道門（保守型）：體質安全 → 價格跌破 50 元（≤0.50x P/B） → 淡季本業不虧損（單筆 ≤10%）',
+        outGate: '🚨 出場三條紅線：跌破進場成本 8%｜連續兩季營業利益為負｜現金少逾 20% 立即退場'
+      },
+      balanced: {
+        inGate: '🚪 進場三道門（穩健型）：體質安全 → 價格落入 54~56 元（P25 支撐） → 長約/外資轉買確認（1/3 × 3 分批）',
+        outGate: '🚨 出場三條紅線：連續兩季營業利益為負｜全年扣租賃 FCF 為負且現金少逾 25%｜跌破停損價絕不攤平'
+      },
+      aggressive: {
+        inGate: '🚪 進場三道門（積極型）：淨現金保護 → 55~58 元波段切入 → 帶量站回月線加碼（目標 63~71 元停利）',
+        outGate: '🚨 出場三條紅線：蘇伊士全面復航確認且 SCFI 連跌｜跌破前低 47 元｜觸及 71 元 P75 分批獲利了結'
+      }
+    };
+    const gb = document.getElementById('gates-rules-box');
+    if (gb && gatesMap[type]) {
+      gb.innerHTML = `
+        <h3 class="text-sm font-black text-white border-b border-slate-800 pb-2">進場三道門 & 出場三條紅線（依目前風險屬性調整）</h3>
+        <p class="text-emerald-400 font-bold">${gatesMap[type].inGate}</p>
+        <p class="text-rose-400 font-bold">${gatesMap[type].outGate}</p>
+        <div class="bg-slate-950/80 p-3 rounded-xl border border-slate-800 space-y-1">
+          <p class="text-amber-300 font-bold">⚠️ AI 使用三戒：</p>
+          <p class="text-slate-300">一戒「問明牌」（只問明天會不會漲）；二戒「不查證」（未核對財報原始數字）；三戒「讓 AI 決定」（盈虧自負，AI 僅負責整理與壓力測試）。</p>
+        </div>
+      `;
+    }
   }
 
   function renderPersona(type) {
