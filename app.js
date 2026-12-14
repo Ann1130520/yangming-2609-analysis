@@ -400,6 +400,15 @@ document.addEventListener('DOMContentLoaded', () => {
         const now = new Date();
         timeEl.textContent = `(${now.toTimeString().slice(0, 5)} 連線)`;
       }
+      const heroDateEl = document.getElementById('hero-data-date');
+      if (heroDateEl) {
+        const now = new Date();
+        const yyyy = now.getFullYear();
+        const mm = String(now.getMonth() + 1).padStart(2, '0');
+        const dd = String(now.getDate()).padStart(2, '0');
+        const hhmm = now.toTimeString().slice(0, 5);
+        heroDateEl.textContent = `${yyyy}/${mm}/${dd} ${hhmm}`;
+      }
       document.querySelectorAll('.ym-inline-price').forEach(el => {
         el.textContent = price.toFixed(1);
       });
