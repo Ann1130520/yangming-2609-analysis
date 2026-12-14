@@ -287,15 +287,18 @@ document.addEventListener('DOMContentLoaded', () => {
     const gatesMap = {
       conservative: {
         inGate: '🚪 進場三道門（保守型）：體質安全 → 價格跌破 50 元（≤0.50x P/B） → 淡季本業不虧損（單筆 ≤10%）',
-        outGate: '🚨 出場三條紅線：跌破進場成本 8%｜連續兩季營業利益為負｜現金少逾 20% 立即退場'
+        outGate: '🚨 出場三條紅線：跌破進場成本 8%｜連續兩季營業利益為負｜現金少逾 20% 立即退場',
+        basisStd: '保守型判讀標準：對估值打七折取極端安全邊際（≤50元），且設 8% 嚴格停損，絕不越跌越攤平。'
       },
       balanced: {
         inGate: '🚪 進場三道門（穩健型）：體質安全 → 價格落入 54~56 元（P25 支撐） → 長約/外資轉買確認（1/3 × 3 分批）',
-        outGate: '🚨 出場三條紅線：連續兩季營業利益為負｜全年扣租賃 FCF 為負且現金少逾 25%｜跌破停損價絕不攤平'
+        outGate: '🚨 出場三條紅線：連續兩季營業利益為負｜全年扣租賃 FCF 為負且現金少逾 25%｜跌破停損價絕不攤平',
+        basisStd: '穩健型判讀標準：觸發價對應近四年 P25（56元），並以 Shefrin & Statman (1985) 克服「賺急賣、賠不賣」的處分效果。'
       },
       aggressive: {
         inGate: '🚪 進場三道門（積極型）：淨現金保護 → 55~58 元波段切入 → 帶量站回月線加碼（目標 63~71 元停利）',
-        outGate: '🚨 出場三條紅線：蘇伊士全面復航確認且 SCFI 連跌｜跌破前低 47 元｜觸及 71 元 P75 分批獲利了結'
+        outGate: '🚨 出場三條紅線：蘇伊士全面復航確認且 SCFI 連跌｜跌破前低 47 元｜觸及 71 元 P75 分批獲利了結',
+        basisStd: '積極型判讀標準：以每股淨現金 46 元為下檔保護，在 55~58 元區間切入並於中位數 63 元／P75 71 元分批停利。'
       }
     };
     const gb = document.getElementById('gates-rules-box');
@@ -307,6 +310,12 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="bg-slate-950/80 p-3 rounded-xl border border-slate-800 space-y-1">
           <p class="text-amber-300 font-bold">⚠️ AI 使用三戒：</p>
           <p class="text-slate-300">一戒「問明牌」（只問明天會不會漲）；二戒「不查證」（未核對財報原始數字）；三戒「讓 AI 決定」（盈虧自負，AI 僅負責整理與壓力測試）。</p>
+        </div>
+        <div class="p-3.5 rounded-xl border border-dashed border-teal-600/50 bg-teal-500/5 text-xs space-y-1">
+          <h4 class="font-bold text-cyan-400">本題依據（依目前風險屬性顯示）</h4>
+          <p class="text-slate-400"><b class="text-white">數據：</b>HiStock 近四年淨值比分位數（P25=56元、中位=63.4元、P75=71.3元、最低=46.6元）與 2026Q3 財報。</p>
+          <p class="text-slate-400"><b class="text-white">方法：</b>Shefrin & Statman (1985) 處分效果防範、Barber & Odean (2000) 先寫規則再看盤，搭配 1/3 × 3 分批紀律。</p>
+          <p class="text-slate-400"><b class="text-white">判讀標準：</b>${gatesMap[type].basisStd}</p>
         </div>
       `;
     }
