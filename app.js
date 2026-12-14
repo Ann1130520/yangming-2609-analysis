@@ -122,6 +122,46 @@ document.addEventListener('DOMContentLoaded', () => {
     setTxt('badge-p4', m.p4);
     setTxt('badge-p5', m.p5);
     setTxt('badge-p7', `結論：${m.p7}`);
+
+    // Dynamically update Six Metrics Table rows to match the exact pass count
+    const sixRows = {
+      conservative: [
+        ['1. ROIC (投入資本回報率)', '近四季 5.3%', '≥ 8% (嚴格門檻)', '未通過 (低於門檻)', 'text-rose-400 font-bold', '近四季平均受淡季拉低'],
+        ['2. ROE (股東權益報酬率)', '近四季 8.4%', '≥ 10% (嚴格門檻)', '未通過 (低於門檻)', 'text-rose-400 font-bold', '未達雙位數門檻'],
+        ['3. 營業利益率 (OPM)', '近四季 14.4%', '≥ 10%', '通過', 'text-emerald-400 font-bold', '已排除業外匯兌與利息'],
+        ['4. 負債比率', '27.2%', '≤ 50%', '極安全 (通過)', 'text-emerald-400 font-bold', '含 IFRS 16 租賃負債'],
+        ['5. 自由現金流 (FCF)', '近四季 +135 億', '> 0', '通過', 'text-emerald-400 font-bold', '營業現金流大於資本支出'],
+        ['6. 營收年複合成長率', '2021→2025: -16.3%', '> 0%', '未通過 (衰退)', 'text-rose-400 font-bold', '受疫情高基期與運價回落影響']
+      ],
+      balanced: [
+        ['1. ROIC (投入資本回報率)', '近四季 5.0% 【推估】', '> CAPM 6.4%', '警戒 (低於資本成本)', 'text-amber-300 font-bold', '隨運價週期波動大'],
+        ['2. ROE (股東權益報酬率)', '近四季 8.4%', '> CAPM 6.4%', '通過 (高於股權成本)', 'text-emerald-400 font-bold', '受惠低淨值基期與利息收益'],
+        ['3. 營業利益率 (OPM)', '近四季 14.4%', '> 自身循環平均 12.7%', '健康 (通過)', 'text-emerald-400 font-bold', '已排除業外干擾'],
+        ['4. 負債比率', '27.2%', '較前期 (29.5%) 下降', '極安全 (通過)', 'text-emerald-400 font-bold', '符合 Piotroski 降債訊號'],
+        ['5. 自由現金流 (FCF)', '495.5 億 > 淨利 259.7 億', 'OCF > 0 且 > 淨利', '健康 (通過)', 'text-emerald-400 font-bold', '現金含金量高'],
+        ['6. 營收年複合成長率', '2023→2025: +7.8%', '穩定成長', '需觀察 (波動劇烈)', 'text-amber-300 font-bold', '2027 需防供過於求']
+      ],
+      aggressive: [
+        ['1. ROIC (投入資本回報率)', '旺季年化約 11%~15% 【預估】', '> WACC (約 8%)', '合格 (高於資金成本)', 'text-emerald-400 font-bold', '以 2026Q3 旺季動能估算'],
+        ['2. ROE (股東權益報酬率)', '旺季年化約 14%~18% 【預估】', '> 10%', '優良 (通過)', 'text-emerald-400 font-bold', '歐洲線現貨槓桿帶動'],
+        ['3. 營業利益率 (OPM)', '2026Q3 達 32.9%', '> 10%', '優良 (通過)', 'text-emerald-400 font-bold', '創近 11 季新高'],
+        ['4. 負債比率', '27.2%', '< 50%', '極安全 (通過)', 'text-emerald-400 font-bold', '淨現金每股約 46 元'],
+        ['5. 自由現金流 (FCF)', '2026 前三季 +386 億', '> 0', '健康 (通過)', 'text-emerald-400 font-bold', '帳上現金與金融資產逾 2,260 億'],
+        ['6. 營收年複合成長率', '波動劇烈 (週期型)', '景氣循環股看波段', '需觀察', 'text-amber-300 font-bold', '不適用線性成長，看運價反彈']
+      ]
+    };
+    const tbody = document.getElementById('six-metrics-tbody');
+    if (tbody && sixRows[type]) {
+      tbody.innerHTML = sixRows[type].map(([name, val, thr, status, cls, note]) => `
+        <tr>
+          <td class="py-2.5 px-3 font-bold text-white">${name}</td>
+          <td class="py-2.5 px-3 font-mono text-amber-300">${val}</td>
+          <td class="py-2.5 px-3 text-slate-400">${thr}</td>
+          <td class="py-2.5 px-3 ${cls}">${status}</td>
+          <td class="py-2.5 px-3 text-slate-400">${note}</td>
+        </tr>
+      `).join('');
+    }
   }
 
   function renderPersona(type) {
