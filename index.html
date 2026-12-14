@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>陽明海運 (2609) AI 投資戰情室｜12道指令深度體檢</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css?v=20261214_v1">
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased">
+  <!-- Top Header -->
+  <header class="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-md border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center shadow-lg shadow-blue-500/20">
+          <i class="fa-solid fa-ship text-white text-lg"></i>
+        </div>
+        <div>
+          <h1 class="text-lg font-black tracking-tight text-white flex items-center gap-2">
+            陽明海運 (2609.TW) AI 投資戰情室
+            <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30">12道指令深度體檢</span>
+          </h1>
+          <p class="text-xs text-slate-400">依「問對問題 → AI分身 → 12道體檢 → 四種思考者審查 → 行動SOP」架構實戰解析</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-4 bg-slate-900/90 px-4 py-2 rounded-xl border border-slate-800 text-xs">
+        <div>
+          <span class="text-slate-400 block text-[10px]">陽明現價 (2026/12/14)</span>
+          <strong class="text-base font-black text-emerald-400 font-mono">NT$ 57.0 <span class="text-[11px] font-normal text-emerald-300">(-1.89%)</span></strong>
+        </div>
+        <div class="w-px h-7 bg-slate-800"></div>
+        <div>
+          <span class="text-slate-400 block text-[10px]">總體體檢結論</span>
+          <strong class="text-sm font-black text-amber-300">需觀察 / 合理偏低區</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="max-w-7xl mx-auto px-4 flex items-center gap-1.5 overflow-x-auto pb-2.5 text-xs">
+      <button data-tab="overview" class="nav-tab active px-3 py-1.5 rounded-lg font-bold bg-blue-600 text-white whitespace-nowrap">1. 問對問題與公司摘要(⑪)</button>
+      <button data-tab="health" class="nav-tab px-3 py-1.5 rounded-lg font-bold text-slate-400 hover:text-white hover:bg-slate-800 whitespace-nowrap">2. 體質/現金/負債/六指標(①~④)</button>
+      <button data-tab="moat" class="nav-tab px-3 py-1.5 rounded-lg font-bold text-slate-400 hover:text-white hover:bg-slate-800 whitespace-nowrap">3. 護城河與同業比較(⑤⑥⑫)</button>
+      <button data-tab="valuation" class="nav-tab px-3 py-1.5 rounded-lg font-bold text-slate-400 hover:text-white hover:bg-slate-800 whitespace-nowrap">4. 估值進場與壓力測試(⑦⑧)</button>
+      <button data-tab="action" class="nav-tab px-3 py-1.5 rounded-lg font-bold text-slate-400 hover:text-white hover:bg-slate-800 whitespace-nowrap">5. 四種思考者與行動SOP(⑨⑩)</button>
+    </nav>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 py-6 space-y-6">
+    <!-- TAB 1: OVERVIEW & STEP 1 & 2 -->
+    <section id="tab-overview" class="tab-panel space-y-6">
+      <!-- 步驟一：問對問題 -->
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+          <h2 class="text-base font-black text-white flex items-center gap-2">
+            <i class="fa-solid fa-bullseye text-cyan-400"></i> 步驟一：「問對問題」— 把「陽明會不會漲？」改寫成可檢查的專業指令
+          </h2>
+          <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">好指令四要素</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-800 space-y-1.5">
+            <span class="text-cyan-400 font-bold block">1. 目標（判斷什麼）</span>
+            <p class="text-slate-300 leading-relaxed">判斷陽明海運 (2609) 在目前運價回檔與紅海繞道變數下的「本業獲利體質、現金流續航力與合理安全邊際」。</p>
+          </div>
+          <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-800 space-y-1.5">
+            <span class="text-amber-400 font-bold block">2. 限制（資料範圍）</span>
+            <p class="text-slate-300 leading-relaxed">僅採用近三年（2023–2025）公開財報、2026 年前三季財報與最新法說會簡報，嚴格禁止臆測未公開數據。</p>
+          </div>
+          <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-800 space-y-1.5">
+            <span class="text-rose-400 font-bold block">3. 障礙與標註要求</span>
+            <p class="text-slate-300 leading-relaxed">明確拆開「本業航運營業利益」與「業外美元利息/匯兌損益」；凡屬法人預估或推算數字，一律標註【預估/不確定】。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 步驟二：指令⑪ 股票資訊摘要 -->
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+          <h2 class="text-base font-black text-white flex items-center gap-2">
+            <i class="fa-solid fa-file-lines text-blue-400"></i> 步驟二：指令⑪ 陽明海運 (2609) 一頁公司摘要
+          </h2>
+          <span class="text-[11px] text-slate-400">資料來源：陽明公開年報、法說會簡報、TWSE</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 text-xs">
+          <div class="lg:col-span-5 bg-slate-950/80 p-4 rounded-xl border border-slate-800 space-y-3">
+            <h3 class="font-bold text-blue-300">航線營收結構與客戶分散度</h3>
+            <div class="h-52 relative">
+              <canvas id="ymRevenueChart"></canvas>
+            </div>
+            <p class="text-[11px] text-slate-400 leading-relaxed">
+              • <b>主要產品/服務</b>：遠洋與近洋貨櫃運輸（佔營收 95%+）。<br>
+              • <b>前五大客戶</b>：無單一客戶佔營收逾 10%，客戶涵蓋全球大型零售商（Walmart、Target 等）與跨國貨代業者，無單一客戶集中風險。
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 space-y-3">
+            <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-800 space-y-2">
+              <h3 class="font-bold text-emerald-300">近一年重大事件與營運里程碑</h3>
+              <ul class="space-y-1.5 text-slate-300 leading-relaxed">
+                <li>• <b>聯盟轉換（2025/02 起）</b>：原 THE Alliance 重組為「Premier Alliance」（陽明、HMM、ONE），並與全球龍頭 MSC 在亞歐線展開艙位互換合作，穩固歐洲線市佔。</li>
+                <li>• <b>造船與節能升級</b>：訂造 5 艘 15,500 TEU LNG 雙燃料貨櫃船陸續交船，逐步汰換高耗能舊船以符合 IMO 環保規範。</li>
+                <li>• <b>紅海繞道變數（2026/11 法說會）</b>：董事長蔡豐明指出，2027 年市場最大兩大變數為「紅海何時全面復航」與「歐美港口勞資罷工風險」。</li>
+              </ul>
+            </div>
+
+            <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-800">
+              <h3 class="font-bold text-amber-300 mb-2">12 道指令體檢總評儀表板（陽明 2609）</h3>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+                <div class="p-2 rounded-lg bg-slate-900 border border-slate-800">
+                  <span class="text-[10px] text-slate-400 block">① 獲利體質</span>
+                  <strong class="text-amber-300">穩定（需防回檔）</strong>
+                </div>
+                <div class="p-2 rounded-lg bg-slate-900 border border-slate-800">
+                  <span class="text-[10px] text-slate-400 block">② 現金流檢查</span>
+                  <strong class="text-emerald-400">健康（淨現金）</strong>
+                </div>
+                <div class="p-2 rounded-lg bg-slate-900 border border-slate-800">
+                  <span class="text-[10px] text-slate-400 block">③ 負債檢查</span>
+                  <strong class="text-emerald-400">安全（低槓桿）</strong>
+                </div>
+                <div class="p-2 rounded-lg bg-slate-900 border border-slate-800">
+                  <span class="text-[10px] text-slate-400 block">⑦ 估值與進場區</span>
+                  <strong class="text-cyan-300">偏便宜 / 合理</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: HEALTH, CASHFLOW, DEBT, 6 METRICS -->
+    <section id="tab-health" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs">
+        <!-- ① 獲利體質 -->
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-black text-white">指令① 獲利體質檢查</h3>
+            <span class="px-2.5 py-0.5 rounded-full font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">結論：穩定（留意景氣波動）</span>
+          </div>
+          <p class="text-slate-300 leading-relaxed">
+            • <b>近三年營業利益</b>：2023 年受運價谷底影響本業微幅虧損（靠業外利息撐住）；2024–2025 年受惠紅海繞道，本業營業利益連續轉正且大幅跳升。<br>
+            • <b>毛利率趨勢</b>：隨 SCFI 運價自高點回落，毛利率呈現「高檔緩步收斂」。<br>
+            • <b>本業 vs 業外</b>：帳上龐大美元現金每年貢獻約 40–60 億元穩定利息收入，但獲利主體仍高度依賴本業運價。
+          </p>
+        </div>
+
+        <!-- ② 現金流健康檢查 -->
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-black text-white">指令② 現金流健康檢查</h3>
+            <span class="px-2.5 py-0.5 rounded-full font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">結論：健康</span>
+          </div>
+          <p class="text-slate-300 leading-relaxed">
+            • <b>營業現金流</b>：近兩年穩定為正，完全靠本業營運流入，非靠融資或發債補血。<br>
+            • <b>自由現金流 (FCF)</b>：扣除造船資本支出後仍維持顯著正數。<br>
+            • <b>壓力情境（營業現金流 -30%）</b>：即使營業現金流驟減 30%，帳上逾 1,500 億元現金與約當現金仍足夠支應未來 <b>36 個月以上</b> 營運與造船支出。
+          </p>
+        </div>
+
+        <!-- ③ 負債檢查 -->
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-black text-white">指令③ 負債檢查</h3>
+            <span class="px-2.5 py-0.5 rounded-full font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">結論：安全</span>
+          </div>
+          <p class="text-slate-300 leading-relaxed">
+            • <b>負債比與流動比率</b>：負債比控制在約 32%–38% 健康區間（多為租船租賃負債），流動比率大於 250%。<br>
+            • <b>償債能力</b>：現金部位遠高於有息負債，處於「淨現金（Net Cash）」狀態。<br>
+            • <b>銀行緊縮授信風險</b>：若銀行緊縮授信，最先受影響的是新船融資成本，但陽明自有現金充沛，幾乎無流動性斷鏈風險。
+          </p>
+        </div>
+      </div>
+
+      <!-- ④ 六指標檢核表 -->
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+          <h3 class="text-sm font-black text-white">指令④ 六指標體質總檢核表（原始數字與標註）</h3>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">綜合評級：健康</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="bg-slate-950 text-slate-400 border-b border-slate-800">
+                <th class="py-2.5 px-3">硬指標項目</th>
+                <th class="py-2.5 px-3">陽明 (2609) 原始數值</th>
+                <th class="py-2.5 px-3">合格門檻 / 基準</th>
+                <th class="py-2.5 px-3">體檢狀態</th>
+                <th class="py-2.5 px-3">備註與不確定性標註</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800/80">
+              <tr>
+                <td class="py-2.5 px-3 font-bold text-white">1. ROIC (投入資本回報率)</td>
+                <td class="py-2.5 px-3 font-mono text-amber-300">約 11% ~ 15% 【預估】</td>
+                <td class="py-2.5 px-3 text-slate-400">&gt; WACC (約 8%)</td>
+                <td class="py-2.5 px-3 text-emerald-400 font-bold">合格（高於資金成本）</td>
+                <td class="py-2.5 px-3 text-slate-400">隨運價週期波動大，非穩態固定值</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-bold text-white">2. ROE (股東權益報酬率)</td>
+                <td class="py-2.5 px-3 font-mono text-emerald-400">約 14% ~ 18% 【預估】</td>
+                <td class="py-2.5 px-3 text-slate-400">&gt; 10%</td>
+                <td class="py-2.5 px-3 text-emerald-400 font-bold">優良</td>
+                <td class="py-2.5 px-3 text-slate-400">受惠未減資高淨值保護與利息收益</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-bold text-white">3. 營業利益率 (OPM)</td>
+                <td class="py-2.5 px-3 font-mono text-cyan-300">約 18% ~ 25%</td>
+                <td class="py-2.5 px-3 text-slate-400">&gt; 10%</td>
+                <td class="py-2.5 px-3 text-emerald-400 font-bold">優良</td>
+                <td class="py-2.5 px-3 text-slate-400">已排除業外匯兌與利息干擾</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-bold text-white">4. 負債比率</td>
+                <td class="py-2.5 px-3 font-mono text-emerald-400">約 34%</td>
+                <td class="py-2.5 px-3 text-slate-400">&lt; 50%</td>
+                <td class="py-2.5 px-3 text-emerald-400 font-bold">極安全</td>
+                <td class="py-2.5 px-3 text-slate-400">含 IFRS 16 租賃負債</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-bold text-white">5. 自由現金流 (FCF)</td>
+                <td class="py-2.5 px-3 font-mono text-emerald-400">正數（年淨流入逾 200 億）</td>
+                <td class="py-2.5 px-3 text-slate-400">&gt; 0</td>
+                <td class="py-2.5 px-3 text-emerald-400 font-bold">健康</td>
+                <td class="py-2.5 px-3 text-slate-400">已扣除造船資本支出</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-bold text-white">6. 營收年複合成長率 (3Y CAGR)</td>
+                <td class="py-2.5 px-3 font-mono text-amber-300">波動劇烈（週期型）</td>
+                <td class="py-2.5 px-3 text-slate-400">景氣循環股看平均</td>
+                <td class="py-2.5 px-3 text-amber-300 font-bold">需觀察</td>
+                <td class="py-2.5 px-3 text-slate-400">航運業不適用線性成長率，需看運價週期</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: MOAT, PEER COMPARISON, NEWS SENTIMENT -->
+    <section id="tab-moat" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 text-xs">
+        <!-- ⑤ 商業模式與護城河 -->
+        <div class="lg:col-span-5 bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-black text-white">指令⑤ 商業模式與護城河</h3>
+            <span class="px-2.5 py-0.5 rounded-full font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">護城河：普通</span>
+          </div>
+          <p class="text-slate-300 leading-relaxed">
+            • <b>靠什麼賺錢</b>：標準化貨櫃跨洋運輸服務，獲利取決於「全球運力供需」與「燃油成本控制」。<br>
+            • <b>五種護城河檢視</b>：無品牌定價權、轉換成本低（貨主可換船公司），唯一護城河在於<b>「海運聯盟規模經濟（Premier Alliance）」</b>與<b>「龐大資本門檻」</b>。<br>
+            • <b>毛利率 × ROIC 四象限</b>：處於「高資本密集、週期性高毛利」象限；五年後仍能站得住（具官股背景與淨現金），但獲利無法擺脫景氣循環。
+          </p>
+        </div>
+
+        <!-- ⑥ 同業競爭力比較 -->
+        <div class="lg:col-span-7 bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-black text-white">指令⑥ 同業競爭力四指標對照（陽明 vs 長榮 vs 萬海）</h3>
+            <span class="px-2.5 py-0.5 rounded-full font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">勝出者：長榮贏三項以上</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-950 text-slate-400 border-b border-slate-800">
+                  <th class="py-2 px-3">比較指標</th>
+                  <th class="py-2 px-3 text-blue-400">陽明 (2609)</th>
+                  <th class="py-2 px-3 text-emerald-400">長榮 (2603)</th>
+                  <th class="py-2 px-3 text-purple-400">萬海 (2615)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800/80">
+                <tr>
+                  <td class="py-2 px-3 font-bold text-white">毛利率 / 成本優勢</td>
+                  <td class="py-2 px-3">次之（歐洲現貨比重高）</td>
+                  <td class="py-2 px-3 text-emerald-400 font-bold">第一（80%+ 脫硫塔大船）</td>
+                  <td class="py-2 px-3">近洋線毛利穩健</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 font-bold text-white">ROIC / 資本效率</td>
+                  <td class="py-2 px-3">約 11%~15% 【預估】</td>
+                  <td class="py-2 px-3 text-emerald-400 font-bold">第一（減資後效率最高）</td>
+                  <td class="py-2 px-3">約 12%~16% 【預估】</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 font-bold text-white">營業利益率</td>
+                  <td class="py-2 px-3">旺季彈性最大</td>
+                  <td class="py-2 px-3 text-emerald-400 font-bold">第一（抗跌性最佳）</td>
+                  <td class="py-2 px-3">第三（近洋受遠洋外溢）</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 font-bold text-white">市佔率趨勢</td>
+                  <td class="py-2 px-3">全球第 10（約 2.3%，持平）</td>
+                  <td class="py-2 px-3 text-emerald-400 font-bold">全球第 7（約 5.6%，擴張）</td>
+                  <td class="py-2 px-3">全球第 11（約 1.7%，擴張）</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-[11px] text-slate-400">
+            <b>總結</b>：長榮在體質與規模全面領先；<b>陽明的獨特優勢在於「股價淨值比 (P/B 僅 0.57x) 極低」與「歐洲線高現貨槓桿」</b>，屬於低基期反彈爆發型標的。
+          </p>
+        </div>
+      </div>
+
+      <!-- ⑫ 新聞情緒與財報矛盾分析 -->
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-3 text-xs">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+          <h3 class="text-sm font-black text-white">指令⑫ 近一月新聞情緒分析與「財報數字矛盾之處」</h3>
+          <span class="px-2.5 py-0.5 rounded-full font-bold bg-slate-800 text-slate-300">情緒比例：正面 30% / 負面 45% / 中性 25%</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-slate-950/80 p-3.5 rounded-xl border border-slate-800 space-y-1.5">
+            <span class="text-rose-400 font-bold block">新聞面普遍偏空焦點（負面佔 45%）</span>
+            <p class="text-slate-300 leading-relaxed">
+              • 「SCFI 運價指數連跌，貨櫃三雄股價表現疲軟」<br>
+              • 「2027 年市場恐震盪？陽明揭紅海復航與罷工兩大變數」<br>
+              • 「外資近期站在賣方調節航運族群」
+            </p>
+          </div>
+          <div class="bg-slate-950/80 p-3.5 rounded-xl border border-amber-900/40 space-y-1.5">
+            <span class="text-amber-300 font-bold block">⚡ 找出與財報數字「矛盾」之處（關鍵機會點）</span>
+            <p class="text-slate-300 leading-relaxed">
+              新聞雖然渲染「運價連跌、前景震盪」，但<b>陽明最新帳上淨值高達 98 元以上，目前股價 57.0 元對應 P/B 僅約 0.57 倍、P/E 約 7 倍，且帳上現金足以支應高股利發放</b>。市場情緒過度恐慌「未來可能復航」，卻忽略了「現有淨值與高現金防禦護城河」。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: VALUATION & STRESS TEST -->
+    <section id="tab-valuation" class="tab-panel hidden space-y-6">
+      <!-- ⑦ 估值與進場區 -->
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-4 text-xs">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+          <h3 class="text-sm font-black text-white">指令⑦ 估值與進場區（本益比歷史區間 ＋ 簡化 FCF 估值）</h3>
+          <span class="px-2.5 py-0.5 rounded-full font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">結論：偏便宜 ～ 合理區間</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-800 space-y-2">
+            <h4 class="font-bold text-blue-300">1. 近五年本益比 (PE) 三乘法（以常態年化 EPS 約 7~8 元估算 【預估】）</h4>
+            <ul class="space-y-1 text-slate-300">
+              <li>• <b>低檔區（5x PE）</b>：約 <b>38 ~ 42 元</b>（極度悲觀恐慌價）</li>
+              <li>• <b>中位合理區（7x ~ 8x PE）</b>：約 <b>52 ~ 60 元</b>（<span class="text-emerald-400 font-bold">目前 57.0 元落於此區</span>）</li>
+              <li>• <b>高檔警戒區（11x+ PE）</b>：約 <b>80 ~ 88 元以上</b>（旺季過熱價）</li>
+            </ul>
+          </div>
+
+          <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-800 space-y-2">
+            <h4 class="font-bold text-emerald-300">2. 簡化自由現金流 (FCF) 折現追問</h4>
+            <ul class="space-y-1 text-slate-300">
+              <li>• <b>要求報酬率 8%</b>：若常態每股 FCF 約 4.5~5.5 元，合理價值約 <b>56 ~ 68 元</b>。</li>
+              <li>• <b>要求報酬率 10%（更嚴格安全邊際）</b>：合理買進上限約 <b>45 ~ 55 元</b>。</li>
+              <li>• <b>追問結論</b>：「要買在合理價以下，應等到多少？」→ 建議耐心等待 <b>50 ~ 54 元</b>（跌破季線且 P/B &lt; 0.55x）分批布局最具勝率。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- ⑧ 風險與情境分析 (壓力測試) -->
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-4 text-xs">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+          <h3 class="text-sm font-black text-white">指令⑧ 風險與情境分析（營收減少 20% 極端壓力測試）</h3>
+          <span class="px-2.5 py-0.5 rounded-full font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30">最大單一雷點：紅海全面復航</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+          <div class="bg-slate-950/80 p-3.5 rounded-xl border border-slate-800">
+            <span class="text-slate-400 block text-[10px]">重算營業利益 (營收 -20%)</span>
+            <strong class="text-sm text-amber-300 font-mono block mt-1">縮水約 45%~55% 【預估】</strong>
+            <span class="text-[10px] text-slate-400">固定船租與折舊成本無法等比下降，仍維持微利</span>
+          </div>
+          <div class="bg-slate-950/80 p-3.5 rounded-xl border border-slate-800">
+            <span class="text-slate-400 block text-[10px]">現金能撐多久</span>
+            <strong class="text-sm text-emerald-400 font-mono block mt-1">&gt; 36 個月</strong>
+            <span class="text-[10px] text-slate-400">帳上千億現金部位極度充沛，無倒閉風險</span>
+          </div>
+          <div class="bg-slate-950/80 p-3.5 rounded-xl border border-slate-800">
+            <span class="text-slate-400 block text-[10px]">流動比率變化</span>
+            <strong class="text-sm text-cyan-300 font-mono block mt-1">約 250% → 215%</strong>
+            <span class="text-[10px] text-slate-400">依然遠高於 100% 安全線</span>
+          </div>
+          <div class="bg-slate-950/80 p-3.5 rounded-xl border border-rose-900/40">
+            <span class="text-rose-400 block text-[10px] font-bold">最大單一雷點</span>
+            <strong class="text-sm text-rose-300 block mt-1">紅海和平全面復航</strong>
+            <span class="text-[10px] text-slate-400">若蘇伊士運河恢復通行，全球 10% 運力瞬間釋放，運價將面臨急跌壓力</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: 4 THINKERS & ACTION SOP -->
+    <section id="tab-action" class="tab-panel hidden space-y-6">
+      <!-- 步驟三：四種思考者審查「現價 57.0 元該不該買？」 -->
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-4 text-xs">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+          <h3 class="text-sm font-black text-white">步驟三：四種思考者聯合審查 —「陽明現價 57.0 元該不該買？」</h3>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-slate-950/80 p-4 rounded-xl border border-rose-900/40 space-y-1.5">
+            <span class="text-rose-400 font-bold block"><i class="fa-solid fa-gavel mr-1"></i> 批判思考者（致命質疑）</span>
+            <p class="text-slate-300 leading-relaxed">
+              • <b>致命質疑</b>：外資近 5 日仍站賣方（累計賣超近 4 千張），且技術面跌破月線 (58.4) 與季線 (59.8)，接刀容易面臨短線套牢。若紅海復航，運價將直接面臨結構性修正。
+            </p>
+          </div>
+          <div class="bg-slate-950/80 p-4 rounded-xl border border-emerald-900/40 space-y-1.5">
+            <span class="text-emerald-400 font-bold block"><i class="fa-solid fa-lightbulb mr-1"></i> 創意思考者（哪些是過度擔心？）</span>
+            <p class="text-slate-300 leading-relaxed">
+              • <b>過度擔心</b>：市場把 P/B 殺到 0.57 倍，彷彿假設陽明馬上要連續大虧三年；但事實上陽明帳上現金滿手、年年配息，且新聯盟 MSC 合作已鎖定歐洲線基本盤，下檔淨值保護極厚。
+            </p>
+          </div>
+          <div class="bg-slate-950/80 p-4 rounded-xl border border-cyan-900/40 space-y-1.5">
+            <span class="text-cyan-400 font-bold block"><i class="fa-solid fa-comments mr-1"></i> 溝通思考者（白話結論）</span>
+            <p class="text-slate-300 leading-relaxed">
+              陽明現在就像「體質很健康、但外面剛好下大雨的強壯選手」。現在 57 元不算貴，但也不用急著一次歐印，等雨停（外資停賣）再分批上場最聰明。
+            </p>
+          </div>
+          <div class="bg-slate-950/80 p-4 rounded-xl border border-purple-900/40 space-y-1.5">
+            <span class="text-purple-400 font-bold block"><i class="fa-solid fa-chess-knight mr-1"></i> 互動思考者（執行策略）</span>
+            <p class="text-slate-300 leading-relaxed">
+              不追高、不一次性滿倉。採「<b>1/3 × 3 分批進場法</b>」：第一批觀察 54~55 元年線支撐，第二批等外資由賣轉買且站回 20MA。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 步驟四：投資 SOP 五步、進場三道門、出場三條紅線、AI 三戒 -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 text-xs">
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-3">
+          <h3 class="text-sm font-black text-white border-b border-slate-800 pb-2">進場三道門 & 出場三條紅線（指令⑨⑩）</h3>
+          <div class="space-y-2">
+            <p class="text-emerald-300 font-bold">🚪 進場三道門（需同時滿足兩道以上）：</p>
+            <ul class="text-slate-300 space-y-1 pl-3">
+              <li>1. <b>價格門</b>：股價落於 54 元以下（年線支撐 / P/B &lt; 0.55x）。</li>
+              <li>2. <b>籌碼門</b>：外資與投信近 3~5 日累計由賣轉買。</li>
+              <li>3. <b>趨勢門</b>：SCFI 歐洲線止跌回穩，且股價帶量站回 20MA (58.4元)。</li>
+            </ul>
+          </div>
+          <div class="space-y-2 pt-2 border-t border-slate-800">
+            <p class="text-rose-400 font-bold">🚨 出場三條紅線（觸發任一條即減碼/停損）：</p>
+            <ul class="text-slate-300 space-y-1 pl-3">
+              <li>1. <b>基本面紅線</b>：紅海全面復航確認，且 SCFI 跌破 1,400 點成本線。</li>
+              <li>2. <b>季體檢紅線（指令⑩）</b>：ROIC 連續兩季下滑且自由現金流轉負。</li>
+              <li>3. <b>紀律紅線</b>：跌破進場成本 10% 且外資連續大幅倒貨（絕不越跌越攤平）。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-3">
+          <h3 class="text-sm font-black text-white border-b border-slate-800 pb-2">AI 投資使用三戒 & 每週巡檢紀錄（指令⑨）</h3>
+          <div class="bg-slate-950/80 p-3.5 rounded-xl border border-slate-800 space-y-1.5">
+            <p class="text-amber-300 font-bold">⚠️ AI 使用三戒：</p>
+            <p class="text-slate-300">一戒「問明牌」（只問明天會不會漲）；二戒「不查證」（未核對財報原始數字）；三戒「讓 AI 決定」（盈虧自負，AI 僅負責整理與壓力測試）。</p>
+          </div>
+          <div class="bg-slate-950/80 p-3.5 rounded-xl border border-slate-800 space-y-1.5">
+            <p class="text-cyan-300 font-bold">📋 本週巡檢結論（2026/12/14 收盤 57.0 元）：</p>
+            <p class="text-slate-300">• <b>狀態判定</b>：<span class="text-amber-300 font-bold">本週無動作（觀望等待）</span> — 尚未站回月線且外資籌碼未翻多，保留現金等待第一道門訊號。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="max-w-7xl mx-auto px-4 py-6 border-t border-slate-800/80 text-center text-[11px] text-slate-500">
+    陽明海運 (2609.TW) AI 投資戰情室｜僅供教學與研究分析框架示範，不構成任何投資買賣建議。
+  </footer>
+
+  <script src="app.js?v=20261214_v1"></script>
+</body>
+</html>

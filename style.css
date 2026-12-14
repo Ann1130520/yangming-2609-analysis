@@ -1,0 +1,8 @@
+body {
+  font-family: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+}
+
+.nav-tab.active {
+  background-color: #2563eb;
+  color: #ffffff;
+}
