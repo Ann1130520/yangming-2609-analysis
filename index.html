@@ -7,7 +7,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="style.css?v=20261215_v6">
+  <link rel="stylesheet" href="style.css?v=20261215_v7">
 </head>
 <body class="min-h-screen font-sans antialiased">
   <!-- Top Header -->
@@ -33,8 +33,15 @@
         </div>
         <div class="w-px h-7 bg-slate-800"></div>
         <div>
-          <span class="text-slate-400 block text-[10px]">總體體檢結論</span>
-          <strong id="header-verdict" class="text-sm font-black text-amber-300">需觀察 / 可分批布局</strong>
+          <span class="text-slate-400 block text-[10px]">總體體檢結論（可切換屬性）</span>
+          <div class="flex items-center gap-2 mt-0.5">
+            <select id="header-persona-select" class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-0.5 text-xs font-bold text-white focus:outline-none">
+              <option value="conservative">🛡️ 保守型</option>
+              <option value="balanced" selected>⚖️ 穩健型</option>
+              <option value="aggressive">🚀 積極型</option>
+            </select>
+            <strong id="header-verdict" class="text-sm font-black text-amber-300">需觀察 / 可分批布局</strong>
+          </div>
         </div>
       </div>
     </div>
@@ -59,7 +66,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
           <div>
             <h2 class="text-base font-black text-white flex items-center gap-2">
-              <i class="fa-solid fa-user-shield text-blue-400"></i> 請選擇您的投資屬性，取得陽明 (2609) 專屬評估與操作建議
+              <i class="fa-solid fa-user-shield text-blue-400"></i> 根據您的風險屬性，為您提供陽明 (2609) 專屬評估與操作建議
             </h2>
             <p class="text-xs text-slate-400 mt-1">切換下方屬性後，全站 12 項評估、六指標門檻與「本題依據」判讀標準將同步聯動更新（即時現價：<span class="ym-inline-price font-mono font-bold">57.0</span> 元）</p>
           </div>
@@ -526,6 +533,6 @@
     陽明海運 (2609.TW) AI 投資戰情室｜僅供研究參考，不構成任何投資買賣建議。
   </footer>
 
-  <script src="app.js?v=20261215_v6"></script>
+  <script src="app.js?v=20261215_v7"></script>
 </body>
 </html>

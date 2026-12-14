@@ -272,17 +272,29 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   const personaBtns = document.querySelectorAll('.persona-btn');
-  personaBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      personaBtns.forEach(b => {
+  const headerSelect = document.getElementById('header-persona-select');
+
+  function syncPersonaUI(type) {
+    personaBtns.forEach(b => {
+      if (b.getAttribute('data-persona') === type) {
+        b.className = 'persona-btn active px-3.5 py-2 rounded-xl text-xs font-bold bg-blue-600 text-white border border-blue-500 transition';
+      } else {
         b.className = 'persona-btn px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-700 text-slate-300 hover:border-blue-500 transition';
-      });
-      btn.className = 'persona-btn active px-3.5 py-2 rounded-xl text-xs font-bold bg-blue-600 text-white border border-blue-500 transition';
-      renderPersona(btn.getAttribute('data-persona'));
+      }
     });
+    if (headerSelect) headerSelect.value = type;
+    renderPersona(type);
+  }
+
+  personaBtns.forEach(btn => {
+    btn.addEventListener('click', () => syncPersonaUI(btn.getAttribute('data-persona')));
   });
 
-  renderPersona('balanced');
+  if (headerSelect) {
+    headerSelect.addEventListener('change', (e) => syncPersonaUI(e.target.value));
+  }
+
+  syncPersonaUI('balanced');
 
   // 4. Live Quote
   async function fetchLiveYangMingQuote() {
