@@ -99,20 +99,24 @@ document.addEventListener('DOMContentLoaded', () => {
   function updateAllAssessments(type) {
     const map = {
       conservative: {
+        hdr: '觀望 / 等 47~50 元',
         p1: '警戒（近3年未連正）', p2: '警戒（FCF曾為負）', p3: '安全（低負債）',
         p4: '綜合評級：警戒 (6過3)', p5: '護城河：脆弱', p7: '合理（未顯著便宜）'
       },
       balanced: {
+        hdr: '需觀察 / 可分批布局',
         p1: '不穩定（隨運價波動）', p2: '安全（OCF > 淨利）', p3: '安全（負債比 27.2%）',
         p4: '綜合評級：警戒 (6過4)', p5: '護城河：弱', p7: '偏便宜（近 P25）'
       },
       aggressive: {
+        hdr: '低基期 / 波段切入區',
         p1: '穩定（Q3創11季高）', p2: '健康（淨現金2260億）', p3: '安全（流動比 472%）',
-        p4: '綜合評級：健康（高現金）', p5: '護城河：普通（聯盟規模）', p7: '偏便宜（波段切入區）'
+        p4: '綜合評級：健康 (6過5)', p5: '護城河：普通（聯盟規模）', p7: '偏便宜（波段切入區）'
       }
     };
     const m = map[type] || map.balanced;
     const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+    setTxt('header-verdict', m.hdr);
     setTxt('dash-p1', m.p1.split('（')[0]);
     setTxt('dash-p2', m.p2.split('（')[0]);
     setTxt('dash-p3', m.p3.split('（')[0]);
