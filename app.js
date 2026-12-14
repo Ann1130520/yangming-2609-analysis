@@ -166,6 +166,64 @@ document.addEventListener('DOMContentLoaded', () => {
         </tr>
       `).join('');
     }
+
+    // Dynamically update 12-item overview grid (Screenshot 3)
+    const grid12Data = {
+      conservative: [
+        ['① 獲利體質', '警戒', 'pill-warn', '近3年未連續為正'],
+        ['② 現金流', '警戒', 'pill-warn', '3年中有2年FCF為負'],
+        ['③ 負債', '安全', 'pill-ok', '負債比 27.2%'],
+        ['④ 六指標', '警戒', 'pill-warn', '6 項過 3 項'],
+        ['⑤ 護城河', '脆弱', 'pill-bad', '無定價權、ROIC低'],
+        ['⑥ 同業比較', '萬海、長榮勝', 'pill-warn', '陽明未領先'],
+        ['⑦ 估值', '合理', 'pill-warn', '等 47~50 元更安全'],
+        ['⑧ 壓力測試', '−27% 到轉虧', 'pill-bad', '營收 −20% 時']
+      ],
+      balanced: [
+        ['① 獲利體質', '不穩定', 'pill-warn', '營益率 −1% → 30% → 9%'],
+        ['② 現金流', '安全', 'pill-ok', '每年營業現金流為正'],
+        ['③ 負債', '安全', 'pill-ok', '負債比 27%'],
+        ['④ 六指標', '警戒', 'pill-warn', '4 通過 2 警戒'],
+        ['⑤ 護城河', '弱', 'pill-bad', '毛利率 4%–35%'],
+        ['⑥ 同業比較', '萬海、長榮勝', 'pill-warn', '上半年毛利率最低'],
+        ['⑦ 估值', '偏便宜', 'pill-ok', '淨值比 0.58 倍，近 P25'],
+        ['⑧ 壓力測試', '−27% 到轉虧', 'pill-bad', '營收 −20% 時']
+      ],
+      aggressive: [
+        ['① 獲利體質', '穩定', 'pill-ok', '2026Q3 EPS 5.32 元'],
+        ['② 現金流', '健康', 'pill-ok', '淨現金約 2,260 億'],
+        ['③ 負債', '安全', 'pill-ok', '流動比率 472%'],
+        ['④ 六指標', '健康', 'pill-ok', '6 項過 5 項'],
+        ['⑤ 護城河', '普通', 'pill-warn', '聯盟規模＋淨現金'],
+        ['⑥ 同業比較', '歐洲線彈性王', 'pill-info', 'P/B 僅 0.58 倍最低'],
+        ['⑦ 估值', '波段切入區', 'pill-ok', '55~58元看 63~71元'],
+        ['⑧ 壓力測試', '−27% 到轉虧', 'pill-bad', '盯緊蘇伊士復航']
+      ]
+    };
+    const static4 = [
+      ['⑨ 每週巡檢', '本週無動作', 'pill-info', '等待第一道門訊號'],
+      ['⑩ 每季體檢', '通過，留意 Q4', 'pill-ok', '毛利率連三季升'],
+      ['⑪ 公司摘要', '77.1 萬 TEU', 'pill-info', '99 艘船'],
+      ['⑫ 新聞情緒', '正 3／中 2／負 4', 'pill-info', '近一個月 9 則']
+    ];
+    const g12El = document.getElementById('grid12-container');
+    if (g12El && grid12Data[type]) {
+      g12El.innerHTML = [...grid12Data[type], ...static4].map(([name, badge, cls, sub]) => `
+        <div class="bg-slate-950/80 p-3.5 rounded-xl border border-slate-800 space-y-1.5">
+          <strong class="block text-sm text-white">${name}</strong>
+          <span class="${cls} px-2.5 py-0.5 rounded-full text-[11px] font-bold inline-block">${badge}</span>
+          <p class="text-[11px] text-slate-400">${sub}</p>
+        </div>
+      `).join('');
+    }
+
+    // Render Price Ruler (Screenshot 2)
+    const rulerEl = document.getElementById('price-ruler');
+    if (rulerEl) {
+      const X = v => Math.max(0, Math.min(100, (v - 30) / (110 - 30) * 100));
+      rulerEl.innerHTML = `<div class="r"></div><div class="m" style="left:${X(latestPrice)}%">現價 ${latestPrice.toFixed(1)}</div>` +
+        [30, 56, 71, 110].map(t => `<span class="t" style="left:${X(t)}%">${t}</span>`).join('');
+    }
   }
 
   function renderPersona(type) {
