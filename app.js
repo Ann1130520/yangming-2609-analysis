@@ -33,7 +33,7 @@ document.addEventListener('DOMContentLoaded', () => {
         datasets: [{
           data: [36, 34, 30],
           backgroundColor: ['#3b82f6', '#10b981', '#a855f7'],
-          borderColor: '#0f172a',
+          borderColor: '#ffffff',
           borderWidth: 2
         }]
       },
@@ -43,7 +43,7 @@ document.addEventListener('DOMContentLoaded', () => {
         plugins: {
           legend: {
             position: 'bottom',
-            labels: { color: '#cbd5e1', font: { size: 11 } }
+            labels: { color: '#334155', font: { size: 11 } }
           }
         }
       }
