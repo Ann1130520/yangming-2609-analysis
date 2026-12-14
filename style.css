@@ -64,7 +64,8 @@ header {
   color: #e7f1f6;
   border-radius: 16px;
 }
-.hero-ocean h2 { color: #ffffff !important; }
+.hero-ocean h2, .hero-ocean h3 { color: #ffffff !important; }
+.hero-ocean p, .hero-ocean li, .hero-ocean .text-slate-300, .hero-ocean .text-slate-200 { color: #cbd5e1 !important; }
 .hero-kpi {
   background: #0f2d40;
   border: 1px solid #1d4258;

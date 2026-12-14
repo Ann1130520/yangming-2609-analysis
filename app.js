@@ -35,6 +35,20 @@ document.addEventListener('DOMContentLoaded', () => {
   drawBars('bar-ocf', [['2023', 33.8], ['2024', 853.5], ['2025', 246.7], ['2026 前三季', 495.5]], 900, ' 億', '#11806f');
   drawBars('bar-gm', [['2023', 4.4], ['2024', 34.9], ['2025', 14.9], ['2026 前三季', 23.3]], 38, '%', '#4e6e81');
   drawBars('bar-peers', [['萬海 (2615)', 27.0], ['長榮 (2603)', 19.5], ['陽明 (2609)', 12.9, '#d64933']], 30, '%', '#4e6e81');
+  drawBars('bar-stress', [['現況', 268.2, '#4e6e81'], ['毛利率不變', 194.5, '#a86b00'], ['回到 2025 毛利率', 121.6, '#d64933'], ['回到 2023 毛利率', -34.6, '#c0392b']], 280, ' 億', '#4e6e81');
+
+  // Render Yang Ming Revenue Structure Chart
+  const revCtx = document.getElementById('ymRevenueChart');
+  if (revCtx && window.Chart) {
+    new Chart(revCtx, {
+      type: 'doughnut',
+      data: {
+        labels: ['歐洲線 (約 36%)', '美洲線 (約 34%)', '亞洲近洋/其他 (約 30%)'],
+        datasets: [{ data: [36, 34, 30], backgroundColor: ['#3b82f6', '#10b981', '#a855f7'], borderColor: '#ffffff', borderWidth: 2 }]
+      },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { color: '#334155', font: { size: 10 } } } } }
+    });
+  }
 
   // 3. Persona & Dynamic Assessments Engine
   let latestPrice = 57.0;
@@ -112,6 +126,7 @@ document.addEventListener('DOMContentLoaded', () => {
       'basis-p6': ['玩股網、旺得富整理的三家公司季報', '同一段期間、同一個運價環境下比較毛利率與 EPS', '相對排名，不設門檻；萬海近洋毛利最高、長榮 ROIC 最高、陽明 P/B 最低'],
       'basis-p7': ['HiStock 月股價淨值比、財報狗每股淨值、經濟日報公債標售、Damodaran 產業 beta', '景氣循環股以淨值比為主（Damodaran, 2012）；股權成本用 CAPM 6.4%（Sharpe, 1964）', st.p7],
       'basis-p8': ['近四季損益（玩股網）；運能與運價預測取自 Xeneta、Drewry', '營收 −20% 壓力測試；Novy-Marx (2011)：固定成本高時獲利對營收更敏感', '實際運價崩跌時租金與油價也會下降，虧損通常比純固定成本模型小'],
+      'basis-p9': ['⑨ 用⑦的歷史淨值比分位數；⑩ 用 2026 年前三季季報', 'Barber & Odean (2000)：交易越頻繁報酬越差；⑩ 沿用 Piotroski (2000) 訊號', '觸發價對應 P25／最低／P75；分批比例屬示範判斷'],
       'basis-p12': ['MoneyDJ、旺得富、富果、工商時報、自由財經近一個月新聞', 'Tetlock (2007)：媒體悲觀情緒短暫影響股價；De Bondt & Thaler (1985)：過度反應', '依「對未來一年營業利益的方向」人工判讀正面／中性／負面']
     };
     Object.entries(boxes).forEach(([id, [d, m, c]]) => {
