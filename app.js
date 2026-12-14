@@ -1,56 +1,42 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // Tab switching
+  // 1. Tab switching
   const tabs = document.querySelectorAll('.nav-tab');
   const panels = document.querySelectorAll('.tab-panel');
-
   tabs.forEach(tab => {
     tab.addEventListener('click', () => {
       const target = tab.getAttribute('data-tab');
-      tabs.forEach(t => {
-        t.classList.remove('active', 'bg-blue-600', 'text-white');
-        t.classList.add('text-slate-400');
-      });
-      tab.classList.add('active', 'bg-blue-600', 'text-white');
-      tab.classList.remove('text-slate-400');
-
-      panels.forEach(p => {
-        if (p.id === `tab-${target}`) {
-          p.classList.remove('hidden');
-        } else {
-          p.classList.add('hidden');
-        }
-      });
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      panels.forEach(p => p.classList.toggle('hidden', p.id !== `tab-${target}`));
     });
   });
 
-  // Render Yang Ming Revenue Structure Chart
-  const ctx = document.getElementById('ymRevenueChart');
-  if (ctx && window.Chart) {
-    new Chart(ctx, {
-      type: 'doughnut',
-      data: {
-        labels: ['歐洲線 (約 36%)', '美洲線 (約 34%)', '亞洲近洋/其他 (約 30%)'],
-        datasets: [{
-          data: [36, 34, 30],
-          backgroundColor: ['#3b82f6', '#10b981', '#a855f7'],
-          borderColor: '#ffffff',
-          borderWidth: 2
-        }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-          legend: {
-            position: 'bottom',
-            labels: { color: '#334155', font: { size: 11 } }
-          }
-        }
-      }
-    });
+  // 2. Helper for Horizontal Bars
+  function drawBars(id, rows, max, unit, defaultColor) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.innerHTML = rows.map(([label, val, color]) => {
+      const pct = Math.min(100, Math.max(0, Math.abs(val) / max * 100));
+      const barCol = color || defaultColor || '#4e6e81';
+      return `
+        <div class="grid grid-cols-12 items-center gap-2 text-xs">
+          <span class="col-span-4 text-slate-300 font-medium truncate">${label}</span>
+          <div class="col-span-6 bg-slate-200/70 rounded h-4 overflow-hidden flex items-center">
+            <div style="width:${pct}%;background:${barCol};height:100%;border-radius:3px;"></div>
+          </div>
+          <span class="col-span-2 text-right font-mono font-bold text-slate-300">${val}${unit}</span>
+        </div>
+      `;
+    }).join('');
   }
 
-  // Persona Advisor Logic
+  drawBars('bar-cost', [['租船', 36, '#d64933'], ['燃油', 17], ['裝卸與倉儲', 13], ['內陸運輸', 9], ['港口與運河費', 5], ['其他', 20]], 38, '%', '#4e6e81');
+  drawBars('bar-opm', [['2023', -1.2, '#c0392b'], ['2024', 30.3, '#11806f'], ['2025', 9.1, '#11806f'], ['2026 前三季', 18.5, '#11806f']], 35, '%', '#11806f');
+  drawBars('bar-ocf', [['2023', 33.8], ['2024', 853.5], ['2025', 246.7], ['2026 前三季', 495.5]], 900, ' 億', '#11806f');
+  drawBars('bar-gm', [['2023', 4.4], ['2024', 34.9], ['2025', 14.9], ['2026 前三季', 23.3]], 38, '%', '#4e6e81');
+  drawBars('bar-peers', [['萬海 (2615)', 27.0], ['長榮 (2603)', 19.5], ['陽明 (2609)', 12.9, '#d64933']], 30, '%', '#4e6e81');
+
+  // 3. Persona & Dynamic Assessments Engine
   let latestPrice = 57.0;
   let currentPersona = 'balanced';
 
@@ -64,7 +50,6 @@ document.addEventListener('DOMContentLoaded', () => {
       summary: '採用最嚴格的會計檢視標準：陽明 2023 年本業虧損（-17 億）、2025Q4 本業再現虧損，且近四季 ROIC 約 5.0%~5.3% 低於 8% 資金成本門檻、無長期定價權護城河。面對 2027 年新船運力增幅（約 9%）高於需求（6.3%）及蘇伊士復航壓力，現價缺乏足夠安全邊際。',
       actions: [
         '• <b>進場條件</b>：耐心等待市場極度恐慌、股價回測近四年最低淨值比區間（<b>47 ~ 50 元</b>）再考慮小額試單。',
-        '• <b>為什麼不急</b>：同業長榮三年平均 ROIC（10.0%）與毛利率結構更優；若求穩健配息，勿在景氣收斂期重壓陽明。',
         '• <b>停損紅線</b>：跌破進場成本 8%，或連續兩季營業利益轉負即無條件退場。'
       ]
     },
@@ -76,9 +61,7 @@ document.addEventListener('DOMContentLoaded', () => {
       position: '總倉位上限 20%，嚴格分三批進場',
       summary: '採用 Piotroski 現金流與 CAPM（股權成本 6.4%）均衡標準：陽明負債比僅 27.2%、流動比率高達 472%、營業現金流大於淨利（495.5 億 > 259.7 億），財務極度安全。現價對應 P/B 0.58x 貼近近四年 P25（56 元），ROE（8.4%）亦高於 6.4% 股權成本，具備下檔淨值保護。',
       actions: [
-        '• <b>第一批（1/3）</b>：待股價回測 <b>54 ~ 56 元</b>（P25 支撐 / 年線附近）建立基本部位。',
-        '• <b>第二批（1/3）</b>：等待外資連續轉買超，或 2027 年 3–4 月美線長約價確認優於預期且站回月線再加碼。',
-        '• <b>第三批（1/3）</b>：保留現金作為極端防禦，若遇系統性大跌至 <b>47 ~ 50 元</b> 才動用。'
+        '• <b>第一批（1/3）</b>：待股價回測 <b>54 ~ 56 元</b>（P25 支撐）建立基本部位；第二批等外資轉買且站回月線；第三批保留給 <b>47 ~ 50 元</b>。'
       ]
     },
     aggressive: {
@@ -89,45 +72,78 @@ document.addEventListener('DOMContentLoaded', () => {
       position: '靈活波段操作，嚴設事件停損',
       summary: '著眼於市場過度悲觀定價與歐洲線高槓桿：陽明帳上現金與金融資產逾 2,260 億（淨現金每股約 46 元），現價等同市場只給本業約 11 元估值。且 2026Q3 單季 EPS 達 5.32 元，證明旺季或運價反彈時，陽明歐洲線現貨彈性為三雄最強。',
       actions: [
-        '• <b>波段切入點</b>：<b>55 ~ 58 元</b> 區間分批承接，捕捉農曆年前備貨潮與 SCFI 反彈帶來的估值修復行情。',
-        '• <b>獲利了結區</b>：股價反彈至近四年淨值比中位數 <b>63 元（0.64x PB）</b> 先減碼一半，觸及 <b>71 元（P75 / 0.72x PB）</b> 全數獲利了結。',
-        '• <b>快速撤退訊號</b>：一旦蘇伊士運河全面復航確認且 SCFI 連續數週走跌，立即執行停損或獲利出清，不戀戰。'
+        '• <b>波段操作</b>：<b>55 ~ 58 元</b> 分批承接，反彈至 <b>63 元（0.64x PB）</b> 減碼一半，觸及 <b>71 元（P75）</b> 全數獲利了結。'
       ]
     }
   };
 
-  function updateAllAssessments(type) {
-    const map = {
+  function renderBasisBoxes(type) {
+    const standards = {
       conservative: {
-        hdr: '觀望 / 等 47~50 元',
-        p1: '警戒（近3年未連正）', p2: '警戒（FCF曾為負）', p3: '安全（低負債）',
-        p4: '綜合評級：警戒 (6過3)', p5: '護城河：脆弱', p7: '合理（未顯著便宜）'
+        p1: '嚴格標準：近三年營業利益須「連續為正」。2023 年本業虧損 (-17 億) 且 2025Q4 再虧，判定「警戒」。',
+        p2: '嚴格標準：自由現金流近三年須皆為正。2023 與 2025 兩年 FCF 為負，判定「警戒」。',
+        p4: '嚴格門檻：ROIC ≥ 8%、ROE ≥ 10%、3Y 營收成長 > 0%，陽明僅過 3 項，判定「警戒 (6過3)」。',
+        p5: '嚴格標準：2025 年 ROIC 僅 2.9% 且無定價權，判定「脆弱」。',
+        p7: '嚴格標準：對保守估值打七折，合理安全買點在 47~50 元，現價 57 元僅屬「合理」。'
       },
       balanced: {
-        hdr: '需觀察 / 可分批布局',
-        p1: '不穩定（隨運價波動）', p2: '安全（OCF > 淨利）', p3: '安全（負債比 27.2%）',
-        p4: '綜合評級：警戒 (6過4)', p5: '護城河：弱', p7: '偏便宜（近 P25）'
+        p1: '均衡標準：營益率在 -1.2% 到 30.3% 間擺盪、2023 業外占稅前淨利 115%，判定「不穩定」。',
+        p2: 'Piotroski (2000)：營業現金流 > 0 且 > 淨利 (495.5 億 > 259.7 億)，判定「安全」。',
+        p4: 'CAPM 門檻：ROIC/ROE 對比股權成本 6.4%，ROE 8.4% 通過、ROIC 5.0% 未過，判定「警戒 (6過4)」。',
+        p5: 'Koller et al. (2020)：2023 年以來僅 2024 年 ROIC 超過 6.4%，判定「弱」。',
+        p7: '歷史分位數：57 元 = 0.58x P/B，貼近近四年 P25 (56 元)，判定「偏便宜」。'
       },
       aggressive: {
-        hdr: '低基期 / 波段切入區',
-        p1: '穩定（Q3創11季高）', p2: '健康（淨現金2260億）', p3: '安全（流動比 472%）',
-        p4: '綜合評級：健康 (6過5)', p5: '護城河：普通（聯盟規模）', p7: '偏便宜（波段切入區）'
+        p1: '波段標準：2026Q3 單季 EPS 5.32 元創 11 季新高，營益率連三季跳升，判定「穩定」。',
+        p2: '現金防禦：帳上現金與金融資產約 2,260 億，淨現金每股約 46 元，判定「健康」。',
+        p4: '旺季年化標準：以 2026Q3 年化 ROIC (11%~15%) 與 ROE (14%~18%) 評估，通過 5 項「健康 (6過5)」。',
+        p5: '聯盟與現金：Premier Alliance 規模經濟 ＋ 龐大淨現金保護，判定「普通」。',
+        p7: '波段估值：市場只給本業約 11 元估值，落於 55~58 元「波段切入區」。'
       }
+    };
+    const st = standards[type] || standards.balanced;
+    const boxes = {
+      'basis-co': ['富果法說會備忘錄（2026/12/11）、公司公告、自由財經', '依摘要項目（規模、營收與成本結構、聯盟、客戶、重大事件）整理', '只陳述事實，不評分'],
+      'basis-p1': ['玩股網損益表季資料加總（原始來源為公開資訊觀測站）', 'Sloan (1996)：本業與現金支撐的盈餘較能持續；Novy-Marx (2013)：毛利衡量獲利能力', st.p1],
+      'basis-p2': ['HiStock 現金流量表、財報狗（2026Q3）', 'Dechow (1994)：盈餘要和現金流對照；自由現金流＝營業現金流 − 資本支出', st.p2],
+      'basis-p3': ['HiStock 資產負債表；流動比率取自富果法說會備忘錄', 'Altman (1968)：負債與流動性比率預警財務困境；Piotroski (2000)：看負債比變化方向', '負債比 29.5% → 28.1% → 27.2% 連降，流動比率 472%，判定「安全」'],
+      'basis-p4': ['同①②③；股權成本 6.4% 見⑦', 'Koller et al. (2020)：ROIC 高於資本成本才創造價值；Piotroski (2000)：方向性訊號', st.p4],
+      'basis-p5': ['毛利率、ROIC 取自①④；運能比較取自中央社與法說會', 'Porter (1979) 五力分析；Dorsey (2008) 護城河類型', st.p5],
+      'basis-p6': ['玩股網、旺得富整理的三家公司季報', '同一段期間、同一個運價環境下比較毛利率與 EPS', '相對排名，不設門檻；萬海近洋毛利最高、長榮 ROIC 最高、陽明 P/B 最低'],
+      'basis-p7': ['HiStock 月股價淨值比、財報狗每股淨值、經濟日報公債標售、Damodaran 產業 beta', '景氣循環股以淨值比為主（Damodaran, 2012）；股權成本用 CAPM 6.4%（Sharpe, 1964）', st.p7],
+      'basis-p8': ['近四季損益（玩股網）；運能與運價預測取自 Xeneta、Drewry', '營收 −20% 壓力測試；Novy-Marx (2011)：固定成本高時獲利對營收更敏感', '實際運價崩跌時租金與油價也會下降，虧損通常比純固定成本模型小'],
+      'basis-p12': ['MoneyDJ、旺得富、富果、工商時報、自由財經近一個月新聞', 'Tetlock (2007)：媒體悲觀情緒短暫影響股價；De Bondt & Thaler (1985)：過度反應', '依「對未來一年營業利益的方向」人工判讀正面／中性／負面']
+    };
+    Object.entries(boxes).forEach(([id, [d, m, c]]) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.innerHTML = `
+        <div class="p-3.5 rounded-xl border border-dashed border-teal-600/50 bg-teal-500/5 text-xs space-y-1">
+          <h4 class="font-bold text-cyan-400">本題依據（依目前風險屬性顯示）</h4>
+          <p class="text-slate-400"><b class="text-white">數據：</b>${d}</p>
+          <p class="text-slate-400"><b class="text-white">方法：</b>${m}</p>
+          <p class="text-slate-400"><b class="text-white">判讀標準：</b>${c}</p>
+        </div>
+      `;
+    });
+  }
+
+  function updateAllAssessments(type) {
+    const map = {
+      conservative: { hdr: '觀望 / 等 47~50 元', p1: '警戒', p2: '警戒', p3: '安全', p4: '綜合評級：警戒 (6過3)', p5: '脆弱', p7: '合理' },
+      balanced: { hdr: '需觀察 / 可分批布局', p1: '不穩定', p2: '安全', p3: '安全', p4: '綜合評級：警戒 (6過4)', p5: '弱', p7: '偏便宜' },
+      aggressive: { hdr: '低基期 / 波段切入區', p1: '穩定', p2: '健康', p3: '安全', p4: '綜合評級：健康 (6過5)', p5: '普通', p7: '波段切入區' }
     };
     const m = map[type] || map.balanced;
     const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
     setTxt('header-verdict', m.hdr);
-    setTxt('dash-p1', m.p1.split('（')[0]);
-    setTxt('dash-p2', m.p2.split('（')[0]);
-    setTxt('dash-p3', m.p3.split('（')[0]);
-    setTxt('dash-p7', m.p7.split('（')[0]);
-    setTxt('badge-p1', `結論：${m.p1}`);
-    setTxt('badge-p2', `結論：${m.p2}`);
+    setTxt('badge-p1', m.p1);
+    setTxt('badge-p2', m.p2);
+    setTxt('badge-p3', m.p3);
     setTxt('badge-p4', m.p4);
     setTxt('badge-p5', m.p5);
-    setTxt('badge-p7', `結論：${m.p7}`);
+    setTxt('badge-p7', m.p7);
 
-    // Dynamically update Six Metrics Table rows to match the exact pass count
     const sixRows = {
       conservative: [
         ['1. ROIC (投入資本回報率)', '近四季 5.3%', '≥ 8% (嚴格門檻)', '未通過 (低於門檻)', 'text-rose-400 font-bold', '近四季平均受淡季拉低'],
@@ -167,7 +183,6 @@ document.addEventListener('DOMContentLoaded', () => {
       `).join('');
     }
 
-    // Dynamically update 12-item overview grid (Screenshot 3)
     const grid12Data = {
       conservative: [
         ['① 獲利體質', '警戒', 'pill-warn', '近3年未連續為正'],
@@ -217,13 +232,14 @@ document.addEventListener('DOMContentLoaded', () => {
       `).join('');
     }
 
-    // Render Price Ruler (Screenshot 2)
     const rulerEl = document.getElementById('price-ruler');
     if (rulerEl) {
       const X = v => Math.max(0, Math.min(100, (v - 30) / (110 - 30) * 100));
       rulerEl.innerHTML = `<div class="r"></div><div class="m" style="left:${X(latestPrice)}%">現價 ${latestPrice.toFixed(1)}</div>` +
         [30, 56, 71, 110].map(t => `<span class="t" style="left:${X(t)}%">${t}</span>`).join('');
     }
+
+    renderBasisBoxes(type);
   }
 
   function renderPersona(type) {
@@ -268,7 +284,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   renderPersona('balanced');
 
-  // Fetch live Yang Ming (2609) quote from CNYES API (CORS enabled)
+  // 4. Live Quote
   async function fetchLiveYangMingQuote() {
     try {
       const res = await fetch('https://ws.api.cnyes.com/ws/api/v1/quote/quotes/TWS:2609:STOCK?column=G');
@@ -298,14 +314,13 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       renderPersona(currentPersona);
     } catch (e) {
-      console.warn('Live quote fetch failed, using fallback:', e);
+      console.warn('Live quote fetch failed:', e);
     }
   }
-
   fetchLiveYangMingQuote();
   setInterval(fetchLiveYangMingQuote, 30000);
 
-  // Interactive 2026Q3 Scenario Simulator
+  // 5. Interactive Simulator
   const sRate = document.getElementById('sim-rate');
   const sVol = document.getElementById('sim-vol');
   const sOil = document.getElementById('sim-oil');
@@ -337,7 +352,7 @@ document.addEventListener('DOMContentLoaded', () => {
       document.querySelectorAll('.sim-preset').forEach(b => {
         b.className = 'sim-preset px-2.5 py-1 rounded-lg border border-slate-700 text-slate-300 font-bold';
       });
-      btn.className = 'sim-preset px-2.5 py-1 rounded-lg bg-blue-600 text-white font-bold';
+      btn.className = 'sim-preset px-2.5 py-1 rounded-lg bg-slate-900 text-white font-bold';
       if (sRate) sRate.value = btn.dataset.r;
       if (sVol) sVol.value = btn.dataset.v;
       if (sOil) sOil.value = btn.dataset.o;
@@ -346,7 +361,43 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   calcSim();
 
-  // Academic Literature Grid with Copy APA
+  // 6. News List with Filter & Links (Tab 6)
+  const NEWS = [
+    ['12/14', '中性', '供應鏈碎片化，陽明強化亞洲及南北向航線', 'MoneyDJ', 'https://tw.stock.yahoo.com/news/%E4%BE%9B%E6%87%89%E9%8F%88%E7%A2%8E%E7%89%87%E5%8C%96-%E9%99%BD%E6%98%8E%E5%BC%B7%E5%8C%96%E4%BA%9E%E6%B4%B2%E5%8F%8A%E5%8D%97%E5%8C%97%E5%90%91%E8%88%AA%E7%B7%9A%E5%B8%83%E5%B1%80-022900320.html'],
+    ['12/11', '正面', '法說會：12 月中起運價可望走揚，明年歐美長約價有機會優於今年', '旺得富', 'https://wantrich.chinatimes.com/news/20261211900389-420101'],
+    ['12/11', '負面', '法說會：2027 年運力增幅近 9%、需求 6.3%，蘇伊士復航運力回流', '旺得富', 'https://wantrich.chinatimes.com/news/20261211900389-420101'],
+    ['12/11', '負面', 'Premier Alliance 地中海線 100% 復航蘇伊士，西北歐 75%', '富果', 'https://blog.fugle.tw/post/earnings-call-2609-2026-12-11'],
+    ['12/10', '正面', '貨櫃三雄 11 月營收年增 66% 起跳，法人估陽明全年營收挑戰史上第四高', '工商時報', 'https://ctee.com.tw/news/20261210700106-430503'],
+    ['12/09', '正面', '11 月營收 211.7 億元，年增 66.51%', '自由財經', 'https://ec.ltn.com.tw/article/breakingnews/5668167'],
+    ['12/09', '負面', '美國提出新一波 301 條款關稅', '自由財經', 'https://ec.ltn.com.tw/article/breakingnews/5668167'],
+    ['12/09', '中性', '復航船舶集中到港，歐亞港口壅塞', '工商時報', 'https://ctee.com.tw/news/20261209701677-430503'],
+    ['11/23', '負面', 'SCFI 連 3 週走跌至 3,503.78 點', '旺得富', 'https://wantrich.chinatimes.com/news/20261123900093-420101']
+  ];
+  function drawNews(filter) {
+    const el = document.getElementById('news-list');
+    if (!el) return;
+    const pill = { '正面': 'pill-ok', '中性': 'pill-info', '負面': 'pill-bad' };
+    el.innerHTML = NEWS.filter(n => filter === '全部' || n[1] === filter).map(([d, s, t, src, u]) => `
+      <div class="py-2.5 flex items-start gap-3">
+        <span class="font-mono text-slate-400 shrink-0">${d}</span>
+        <span class="${pill[s]} px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0">${s}</span>
+        <div>
+          <a href="${u}" target="_blank" class="font-medium text-cyan-400 hover:underline">${t}</a>
+          <span class="text-slate-500 text-[11px] ml-1.5">(${src})</span>
+        </div>
+      </div>
+    `).join('');
+  }
+  document.querySelectorAll('.nf-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.nf-btn').forEach(b => b.className = 'nf-btn px-2.5 py-1 rounded-lg border border-slate-700 text-slate-300 font-bold');
+      btn.className = 'nf-btn px-2.5 py-1 rounded-lg bg-slate-900 text-white font-bold';
+      drawNews(btn.dataset.f);
+    });
+  });
+  drawNews('全部');
+
+  // 7. Academic Literature (Tab 7)
   const LITS = [
     ['Piotroski (2000)', '用多項財報訊號分辨體質強弱，對低淨值比股票特別有效。', 'Piotroski, J. D. (2000). Value investing: The use of historical financial statement information to separate winners from losers. Journal of Accounting Research, 38(Supplement), 1–41.'],
     ['Altman (1968)', '負債與流動性比率可有效預警企業財務困境。', 'Altman, E. I. (1968). Financial ratios, discriminant analysis and the prediction of corporate bankruptcy. Journal of Finance, 23(4), 589–609.'],
