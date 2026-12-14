@@ -28,8 +28,8 @@
 
       <div class="flex items-center gap-4 bg-slate-900/90 px-4 py-2 rounded-xl border border-slate-800 text-xs">
         <div>
-          <span class="text-slate-400 block text-[10px]">陽明現價 (2026/12/14)</span>
-          <strong class="text-base font-black text-emerald-400 font-mono">NT$ 57.0 <span class="text-[11px] font-normal text-emerald-300">(-1.89%)</span></strong>
+          <span class="text-slate-400 block text-[10px]">陽明即時現價 <span id="ym-live-time" class="text-cyan-400 font-mono"></span></span>
+          <strong class="text-base font-black text-emerald-400 font-mono" id="ym-live-price">NT$ 57.0 <span id="ym-live-change" class="text-[11px] font-normal text-emerald-300">(-1.89%)</span></strong>
         </div>
         <div class="w-px h-7 bg-slate-800"></div>
         <div>
@@ -400,7 +400,7 @@
       <!-- 步驟三：四種思考者審查「現價 57.0 元該不該買？」 -->
       <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-4 text-xs">
         <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-          <h3 class="text-sm font-black text-white">多維度投資審查 —「陽明現價 57.0 元該不該買？」</h3>
+          <h3 class="text-sm font-black text-white">多維度投資審查 —「陽明現價 <span class="ym-inline-price">57.0</span> 元該不該買？」</h3>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="bg-slate-950/80 p-4 rounded-xl border border-rose-900/40 space-y-1.5">
@@ -459,7 +459,7 @@
             <p class="text-slate-300">一戒「問明牌」（只問明天會不會漲）；二戒「不查證」（未核對財報原始數字）；三戒「盲目跟單」（盈虧自負，所有決策皆須經過數據與壓力測試）。</p>
           </div>
           <div class="bg-slate-950/80 p-3.5 rounded-xl border border-slate-800 space-y-1.5">
-            <p class="text-cyan-300 font-bold">📋 本週巡檢結論（2026/12/14 收盤 57.0 元）：</p>
+            <p class="text-cyan-300 font-bold">📋 本週巡檢結論（最新收盤/即時 <span class="ym-inline-price">57.0</span> 元）：</p>
             <p class="text-slate-300">• <b>狀態判定</b>：<span class="text-amber-300 font-bold">本週無動作（觀望等待）</span> — 尚未站回月線且外資籌碼未翻多，保留現金等待第一道門訊號。</p>
           </div>
         </div>
